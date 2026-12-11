@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Parkir Kendaraan (Offline)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🚗</span>
+        <span>Sistem Parkir Kendaraan</span>
+      </div>
+      <span class="offline-pill">Mode Offline • Tersimpan Lokal</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid" aria-label="Ringkasan Parkir">
+      <div class="stat-card">
+        <div class="stat-label">Sedang Parkir</div>
+        <div class="stat-value" id="statAktif">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Sudah Keluar</div>
+        <div class="stat-value" id="statSelesai">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Pendapatan</div>
+        <div class="stat-value" id="statPendapatan">Rp 0</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="card">
+        <h2 class="card-title">Kendaraan Masuk</h2>
+        <form id="formMasuk" autocomplete="off">
+          <div class="form-group">
+            <label for="platNomor">Plat Nomor</label>
+            <input type="text" id="platNomor" class="input" placeholder="Contoh: B 1234 XYZ" required>
+          </div>
+
+          <div class="form-group">
+            <label for="jenisKendaraan">Jenis Kendaraan</label>
+            <select id="jenisKendaraan" class="select">
+              <option value="Motor">Motor (Rp 2.000 / jam)</option>
+              <option value="Mobil">Mobil (Rp 5.000 / jam)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="catatan">Catatan / Slot (Opsional)</label>
+            <input type="text" id="catatan" class="input" placeholder="Contoh: Area A2">
+          </div>
+
+          <div class="tarif-info">
+            Tarif dihitung otomatis per jam (minimal 1 jam) saat kendaraan keluar.
+            Semua data tersimpan di browser tanpa koneksi internet.
+          </div>
+
+          <button type="submit" class="btn btn-sage btn-full">Catat Kendaraan Masuk</button>
+          <div id="formAlert" class="alert-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="table-header">
+          <h2 class="card-title">Data Parkir</h2>
+          <div class="toolbar">
+            <input type="search" id="searchPlat" class="input" placeholder="Cari plat / catatan...">
+            <select id="filterStatus" class="select">
+              <option value="semua">Semua Status</option>
+              <option value="aktif">Sedang Parkir</option>
+              <option value="selesai">Sudah Keluar</option>
+            </select>
+            <button type="button" id="btnResetAll" class="btn btn-ghost btn-sm">
+              Reset Data
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Plat Nomor</th>
+                <th>Jenis</th>
+                <th>Masuk</th>
+                <th>Keluar</th>
+                <th>Durasi</th>
+                <th>Biaya</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="parkirTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Sistem Parkir Kendaraan Offline • Berjalan langsung di browser tanpa server
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
